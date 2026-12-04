@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080c14">
+    <meta name="description" content="ZAVEN AI - Assistente inteligente experimental.">
+
+    <title>ZAVEN AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Z</div>
+                <span>ZAVEN <strong>AI</strong></span>
+            </div>
+
+            <button class="new-chat" id="newChat">
+                <span>+</span> Nova conversa
+            </button>
+
+            <div class="sidebar-label">PLATAFORMA</div>
+
+            <div class="nav-item active">
+                <span>◈</span> Inteligência artificial
+            </div>
+
+            <div class="nav-item">
+                <span>⌘</span> Programação
+            </div>
+
+            <div class="nav-item">
+                <span>▧</span> Criador de sites
+            </div>
+
+            <div class="nav-item">
+                <span>◉</span> Geração de imagens
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">Z</div>
+                <div class="user-info">
+                    <strong>ZAVEN AI</strong>
+                    <small>Versão experimental</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div class="mobile-brand">ZAVEN AI</div>
+                <div class="model-name">
+                    <span class="status-dot"></span>
+                    ZAVEN Core 0.1
+                </div>
+            </header>
+
+            <section class="conversation" id="conversation">
+
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">Z</div>
+
+                    <h1>Como posso ajudar?</h1>
+
+                    <p>
+                        Bem-vindo à ZAVEN AI.
+                        Nossa inteligência está em desenvolvimento.
+                    </p>
+
+                    <div class="suggestions">
+                        <button data-prompt="Explique o que é Python">
+                            <strong>⌘ Programação</strong>
+                            <span>Aprender Python</span>
+                        </button>
+
+                        <button data-prompt="Explique o que é HTML">
+                            <strong>◇ Desenvolvimento web</strong>
+                            <span>Aprender HTML</span>
+                        </button>
+
+                        <button data-prompt="Quanto é 125 * 8">
+                            <strong>∑ Cálculos</strong>
+                            <span>Fazer uma conta</span>
+                        </button>
+
+                        <button data-prompt="Quem é você?">
+                            <strong>◈ Inteligência artificial</strong>
+                            <span>Conhecer a ZAVEN</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+
+            </section>
+
+            <footer class="composer-area">
+                <form class="composer" id="chatForm">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Pergunte alguma coisa à ZAVEN..."
+                        rows="1"
+                        maxlength="4000"
+                        required
+                    ></textarea>
+
+                    <div class="composer-bottom">
+                        <span> ZAVEN AI · Experimental</span>
+
+                        <button type="submit" id="sendButton">
+                            ↑
+                        </button>
+                    </div>
+                </form>
+
+                <p class="disclaimer">
+                    A ZAVEN AI pode cometer erros.
+                    Confira informações importantes.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
