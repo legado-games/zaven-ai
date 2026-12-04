@@ -1,95 +1,82 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://SEU-SERVIDOR-PYTHON.com";
 
-const form = document.getElementById("chatForm");
-const input = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
-const welcome = document.getElementById("welcome");
+const input = document.getElementById("messageInput");
 const sendButton = document.getElementById("sendButton");
-const newChat = document.getElementById("newChat");
+const welcome = document.getElementById("welcome");
 
-let sessionId = crypto.randomUUID();
+const sessionId = crypto.randomUUID();
 
-function addMessage(role, content) {
-    const message = document.createElement("div");
-    message.className = `message ${role}`;
+function addMessage(text, type) {
+  const message = document.createElement("div");
 
-    const avatar = document.createElement("div");
-    avatar.className = "message-avatar";
-    avatar.textContent = role === "user" ? "U" : "Z";
+  message.className = `message ${type}`;
+  message.textContent = text;
 
-    const text = document.createElement("div");
-    text.className = "message-content";
-    text.textContent = content;
-
-    message.appendChild(avatar);
-    message.appendChild(text);
-
-    messages.appendChild(message);
-
-    message.scrollIntoView({
-        behavior: "smooth",
-        block: "end"
-    });
+  messages.appendChild(message);
+  message.scrollIntoView({ behavior: "smooth" });
 }
 
-async function sendMessage(message) {
-    if (!message.trim()) return;
+async function sendMessage() {
+  const text = input.value.trim();
 
+  if (!text) return;
+
+  if (welcome) {
     welcome.style.display = "none";
+  }
 
-    addMessage("user", message);
+  addMessage(text, "user");
 
-    input.value = "";
-    sendButton.disabled = true;
+  input.value = "";
+  sendButton.disabled = true;
 
-    try {
-        const response = await fetch(`${API_URL}/chat`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: message,
-                session_id: sessionId
-            })
-        });
+  const loading = document.createElement("div");
+  loading.className = "message assistant";
+  loading.textContent = "ZAVEN AI está pensando...";
+  messages.appendChild(loading);
 
-        if (!response.ok) {
-            throw new Error("Erro no servidor.");
-        }
+  try {
+    const response = await fetch(`${API_URL}/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        session_id: sessionId
+      })
+    });
 
-        const data = await response.json();
-
-        addMessage("assistant", data.response);
-
-    } catch (error) {
-        addMessage(
-            "assistant",
-            "Não consegui conectar ao servidor ZAVEN. Verifique se o backend está funcionando."
-        );
-
-        console.error(error);
-
-    } finally {
-        sendButton.disabled = false;
-        input.focus();
+    if (!response.ok) {
+      throw new Error("Erro ao consultar o servidor.");
     }
+
+    const data = await response.json();
+
+    loading.textContent =
+      data.response || "Não consegui gerar uma resposta.";
+  } catch (error) {
+    loading.textContent =
+      "Não foi possível conectar à ZAVEN AI. O servidor Python ainda precisa ser publicado.";
+  } finally {
+    sendButton.disabled = false;
+    input.focus();
+  }
 }
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-    sendMessage(input.value);
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 
-newChat.addEventListener("click", function() {
-    sessionId = crypto.randomUUID();
-    messages.replaceChildren();
-    welcome.style.display = "block";
-});
-
-document.querySelectorAll("[data-prompt]").forEach(button => {
-    button.addEventListener("click", () => {
-        sendMessage(button.dataset.prompt);
-    });
+document.querySelectorAll(".suggestion").forEach((button) => {
+  button.addEventListener("click", () => {
+    input.value = button.textContent.trim();
+    sendMessage();
+  });
 });
